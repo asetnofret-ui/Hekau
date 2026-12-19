@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Хекау — сидерический египетско-эллинистический астропроцессор">
+<title>Хекау — астропроцессор</title>
+<style>
+:root{color-scheme:dark;--bg:#171512;--panel:#211d18;--line:#5a4934;--gold:#d9b878;--text:#f4ecdf;--muted:#bdb09c}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0,#3d3020 0,#171512 62%);color:var(--text);font:16px/1.55 Georgia,serif}
+.wrap{width:min(920px,calc(100% - 30px));margin:6vh auto;padding:clamp(22px,5vw,48px);background:#201c17;border:1px solid var(--line);border-radius:18px;box-shadow:0 25px 90px #0008}
+.head{text-align:center;margin-bottom:38px}.ankh{font-size:34px;color:var(--gold)}h1{font-size:clamp(34px,7vw,58px);letter-spacing:.16em;color:var(--gold);margin:8px 0}.sub{color:var(--muted)}
+h2{font-size:21px;font-weight:400;color:var(--gold)}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.field{display:flex;flex-direction:column;gap:6px}.wide{grid-column:1/-1}
+label{font-size:14px;color:var(--muted)}input{font:inherit;color:var(--text);background:#151310;border:1px solid var(--line);border-radius:8px;padding:13px;width:100%}
+button{width:100%;padding:14px;background:var(--gold);color:#21190f;border:0;border-radius:8px;font:bold 16px Georgia;cursor:pointer}
+.note{margin-top:22px;padding:15px;border-left:3px solid var(--gold);background:#ffffff08;color:var(--muted);font-size:14px}footer{text-align:center;color:var(--muted);font-size:13px;margin-top:28px}
+@media(max-width:600px){.grid{grid-template-columns:1fr}.wide{grid-column:auto}}
+</style></head>
+<body><main class="wrap">
+<header class="head"><div class="ankh" aria-hidden="true">☥</div><h1>ХЕКАУ</h1><div class="sub">Сидерический египетско-эллинистический астропроцессор</div></header>
+<h2>Данные рождения</h2>
+<form id="birth" class="grid">
+<div class="field"><label for="date">Дата рождения</label><input id="date" type="date" required></div>
+<div class="field"><label for="time">Местное время рождения</label><input id="time" type="time" required></div>
+<div class="field wide"><label for="place">Город и страна рождения</label><input id="place" placeholder="Например, Мурманск, Россия" required></div>
+<div class="field"><label for="lat">Широта</label><input id="lat" type="number" step="any" placeholder="Координаты города"></div>
+<div class="field"><label for="lon">Долгота</label><input id="lon" type="number" step="any" placeholder="Координаты города"></div>
+<div class="field wide"><label for="tz">Часовой пояс IANA</label><input id="tz" placeholder="Например, Europe/Moscow"></div>
+<div class="field wide"><button type="submit">Рассчитать натальную карту</button></div>
+</form>
+<div class="note" id="status" role="status">Начальный интерфейс проекта. Астрономический движок, исторические часовые пояса и интерпретации будут подключены после проверки контрольных карт. Пока расчёт не выполняется.</div>
+<footer>Открытый проект Хекау · Расчёты должны быть проверены до публикации</footer>
+</main>
+<script>
+document.getElementById('birth').addEventListener('submit',e=>{
+ e.preventDefault();
+ document.getElementById('status').textContent='Расчётный движок ещё не подключён. Данные не отправляются и не сохраняются.';
+});
+</script></body></html>
